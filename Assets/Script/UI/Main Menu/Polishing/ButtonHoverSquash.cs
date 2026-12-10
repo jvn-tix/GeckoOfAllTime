@@ -49,6 +49,10 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [Tooltip("The arrow next to this button. It stretches in on hover and hides on exit.")]
     [SerializeField] private PointerArrow arrow;
 
+    [Header("5. Linked slider (optional)")]
+    [Tooltip("A slider that should highlight while this button is hovered (e.g. Music Slider for the Music button).")]
+    [SerializeField] private SliderHover linkedSlider;
+
     private RectTransform rect;
     private Graphic graphic;
     private Material runtimeMaterial;
@@ -77,7 +81,75 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
         }
     }
 
+    // Real mouse events: also highlight the linked slider. (HoverEnter/HoverExit below do not,
+    // because the slider calls those itself and the two would trigger each other endlessly.)
+    //
+    // The squash changes this button's size, which moves its edge under a mouse resting near
+    // it. That used to cause exit -> enter -> exit... (endless flashing). So hover is judged
+    // against the button's NORMAL (unsquashed) rectangle instead of the animated one.
+    private bool realHover;
+    private Vector2 lastPointerPos;
+
     public void OnPointerEnter(PointerEventData eventData)
+    {
+        lastPointerPos = eventData.position;
+        if (realHover) return;   // squash shrank/grew the rect; we're still hovering
+        realHover = true;
+
+        HoverEnter();
+        if (linkedSlider != null) linkedSlider.SetExternalHover(true);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        lastPointerPos = eventData.position;
+        if (!realHover) return;
+        if (IsPointerOverNormalRect()) return;   // only the squashed edge moved; Update ends it later
+
+        EndRealHover();
+    }
+
+    private void Update()
+    {
+        // If an exit was ignored because the pointer was still inside the normal rect,
+        // no further exit event will come, so check here.
+        if (realHover && !IsPointerOverNormalRect())
+            EndRealHover();
+    }
+
+    private void EndRealHover()
+    {
+        realHover = false;
+        HoverExit();
+        if (linkedSlider != null) linkedSlider.SetExternalHover(false);
+    }
+
+    private bool IsPointerOverNormalRect()
+    {
+        Vector2 pos = lastPointerPos;
+#if ENABLE_INPUT_SYSTEM
+        if (UnityEngine.InputSystem.Mouse.current != null)
+            pos = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+#else
+        pos = Input.mousePosition;
+#endif
+        lastPointerPos = pos;
+
+        Canvas canvas = rect.GetComponentInParent<Canvas>();
+        Camera cam = (canvas != null && canvas.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? canvas.rootCanvas.worldCamera
+            : null;
+
+        // Test against the unsquashed size, then put the animation scale back.
+        Vector3 animated = rect.localScale;
+        rect.localScale = baseScale;
+        bool inside = RectTransformUtility.RectangleContainsScreenPoint(rect, pos, cam);
+        rect.localScale = animated;
+        return inside;
+    }
+
+    /// <summary>Starts the hover effect. Also called by other objects (e.g. a slider) that should trigger this button.</summary>
+    public void HoverEnter()
     {
         StopRoutines();
         ResetScale();
@@ -86,7 +158,8 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
         routine = StartCoroutine(Play());
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    /// <summary>Ends the hover effect.</summary>
+    public void HoverExit()
     {
         // Cancel anything pending, stop the loop, and fade the highlight out.
         StopRoutines();
