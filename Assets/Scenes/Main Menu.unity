@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 76057585}
   - component: {fileID: 76057586}
   - component: {fileID: 76057587}
+  - component: {fileID: 76057588}
   m_Layer: 5
   m_Name: Music Slider
   m_TagString: Untagged
@@ -228,6 +229,23 @@ MonoBehaviour:
   saveKey: MusicVolume
   defaultValue: 0.8
   previewSource: {fileID: 0}
+--- !u!114 &76057588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76057584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73f7aead9f84ee0418432923eeb36f2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SliderHover
+  linkedButton: {fileID: 1448073430}
+  flashMaterial: {fileID: 2100000, guid: dd2013636cbaf23429ecb9ca971ee9e4, type: 2}
+  flashDuration: 0.1
+  highlightAmount: 0.05
+  fadeOutDuration: 0.08
 --- !u!1 &106948790
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,6 +346,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 1560822766}
+  linkedSlider: {fileID: 0}
 --- !u!95 &106948795
 Animator:
   serializedVersion: 7
@@ -582,8 +601,9 @@ GameObject:
   - component: {fileID: 405305409}
   - component: {fileID: 405305408}
   - component: {fileID: 405305412}
+  - component: {fileID: 405305413}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Main Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -695,6 +715,21 @@ MonoBehaviour:
     direction: 1
     startPos: {x: 0, y: 0}
   smoothing: 6
+--- !u!114 &405305413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405305407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecfccadf08941614cacccd365ca77570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  gameSceneName: Main
+  settingsPanel: {fileID: 599617905}
+  playerActionPanel: {fileID: 546361285}
 --- !u!1 &411997018
 GameObject:
   m_ObjectHideFlags: 0
@@ -706,6 +741,7 @@ GameObject:
   - component: {fileID: 411997019}
   - component: {fileID: 411997020}
   - component: {fileID: 411997021}
+  - component: {fileID: 411997022}
   m_Layer: 5
   m_Name: SFX Slider
   m_TagString: Untagged
@@ -804,6 +840,23 @@ MonoBehaviour:
   saveKey: SFXVolume
   defaultValue: 0.8
   previewSource: {fileID: 0}
+--- !u!114 &411997022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411997018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73f7aead9f84ee0418432923eeb36f2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SliderHover
+  linkedButton: {fileID: 1300465051}
+  flashMaterial: {fileID: 2100000, guid: dd2013636cbaf23429ecb9ca971ee9e4, type: 2}
+  flashDuration: 0.1
+  highlightAmount: 0.05
+  fadeOutDuration: 0.08
 --- !u!1 &464317746
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,6 +868,7 @@ GameObject:
   - component: {fileID: 464317747}
   - component: {fileID: 464317749}
   - component: {fileID: 464317748}
+  - component: {fileID: 464317750}
   m_Layer: 5
   m_Name: Back Container
   m_TagString: Untagged
@@ -877,6 +931,62 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &464317750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464317746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 405305413}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OpenPlayerAction
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &546361285
 GameObject:
   m_ObjectHideFlags: 0
@@ -1064,6 +1174,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 2038114738}
+  linkedSlider: {fileID: 0}
 --- !u!1 &599617905
 GameObject:
   m_ObjectHideFlags: 0
@@ -1369,6 +1480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 697074935}
   - component: {fileID: 697074936}
+  - component: {fileID: 697074937}
   m_Layer: 5
   m_Name: Exit Container
   m_TagString: Untagged
@@ -1423,6 +1535,62 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &697074937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697074934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 405305413}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: QuitGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &833470423
 GameObject:
   m_ObjectHideFlags: 0
@@ -1433,7 +1601,6 @@ GameObject:
   m_Component:
   - component: {fileID: 833470424}
   - component: {fileID: 833470425}
-  - component: {fileID: 833470426}
   - component: {fileID: 833470427}
   m_Layer: 5
   m_Name: Play Container
@@ -1489,19 +1656,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &833470426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 833470423}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecfccadf08941614cacccd365ca77570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: Main
 --- !u!114 &833470427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1546,7 +1700,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 833470426}
+      - m_Target: {fileID: 405305413}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: PlayGame
         m_Mode: 1
@@ -2140,6 +2294,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 2056990038}
+  linkedSlider: {fileID: 411997022}
 --- !u!95 &1300465052
 Animator:
   serializedVersion: 7
@@ -2424,6 +2579,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 120664271}
+  linkedSlider: {fileID: 76057588}
 --- !u!114 &1448073431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2777,6 +2933,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1665345294}
   - component: {fileID: 1665345295}
+  - component: {fileID: 1665345296}
   m_Layer: 5
   m_Name: Settings Container
   m_TagString: Untagged
@@ -2831,6 +2988,62 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1665345296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1665345293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 405305413}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OpenSettings
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1735973779
 GameObject:
   m_ObjectHideFlags: 0
@@ -3276,6 +3489,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 1917555596}
+  linkedSlider: {fileID: 0}
 --- !u!95 &1969844010
 Animator:
   serializedVersion: 7
@@ -3628,6 +3842,7 @@ MonoBehaviour:
   idleStateName: Idle
   animationDelay: 0
   arrow: {fileID: 2085306272}
+  linkedSlider: {fileID: 0}
 --- !u!95 &2074257683
 Animator:
   serializedVersion: 7

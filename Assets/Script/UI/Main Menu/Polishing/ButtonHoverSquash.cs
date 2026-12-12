@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// On pointer enter: squash/stretch + white flash, then the text stays highlighted
 /// (translucent white) and your animation loops until the pointer leaves.
 /// </summary>
-public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
 
@@ -52,6 +52,17 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [Header("5. Linked slider (optional)")]
     [Tooltip("A slider that should highlight while this button is hovered (e.g. Music Slider for the Music button).")]
     [SerializeField] private SliderHover linkedSlider;
+
+    [Header("6. Sounds (played through MenuSfx)")]
+    [Tooltip("Plays when the hover effect starts (also when the linked slider triggers it).")]
+    [SerializeField] private AudioClip hoverSound;
+    [Range(0f, 1f)]
+    [SerializeField] private float hoverVolume = 1f;
+
+    [Tooltip("Plays when the button is clicked.")]
+    [SerializeField] private AudioClip clickSound;
+    [Range(0f, 1f)]
+    [SerializeField] private float clickVolume = 1f;
 
     private RectTransform rect;
     private Graphic graphic;
@@ -98,6 +109,11 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
         HoverEnter();
         if (linkedSlider != null) linkedSlider.SetExternalHover(true);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        MenuSfx.Play(clickSound, clickVolume);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -151,6 +167,7 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
     /// <summary>Starts the hover effect. Also called by other objects (e.g. a slider) that should trigger this button.</summary>
     public void HoverEnter()
     {
+        MenuSfx.Play(hoverSound, hoverVolume);
         StopRoutines();
         ResetScale();
         PlayIdle();
@@ -250,6 +267,7 @@ public class ButtonHoverSquash : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     private void OnDisable()
     {
+        realHover = false;   // a panel switch can disable us mid-hover; start clean next time
         if (arrow != null) arrow.HideImmediate();
         StopRoutines();
         ResetScale();
