@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
-{
+public class PlayerMovement : MonoBehaviour{
+    
     [SerializeField] private float moveSpeed = 5f;
     private Vector2 moveInput;
     private Rigidbody2D rb;

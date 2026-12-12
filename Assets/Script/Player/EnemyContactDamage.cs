@@ -9,6 +9,7 @@ public class EnemyContactDamage : MonoBehaviour
     private void OnCollisionStay2D(Collision2D collision)
     {
         if (Time.time < nextDamageTime) return;
+        Debug.Log(collision.gameObject.name);
         if (collision.gameObject.CompareTag("Player"))
         {
             Health playerHealth = collision.gameObject.GetComponent<Health>();

@@ -7,12 +7,19 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject playerActionPanel;
 
+    [SerializeField] private IrisTransition iris;
+    private bool loading;
+
     public void PlayGame()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(gameSceneName);
-    }
+        if (loading) return;     // ignore double clicks
+        loading = true;
 
+        Time.timeScale = 1f;
+        if (iris != null) iris.Close(() => SceneManager.LoadScene(gameSceneName));
+        else SceneManager.LoadScene(gameSceneName);
+    }
+    
     public void OpenSettings()
     {
         playerActionPanel.SetActive(false);
