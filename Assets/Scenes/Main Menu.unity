@@ -3006,6 +3006,7 @@ GameObject:
   - component: {fileID: 1560822765}
   - component: {fileID: 1560822764}
   - component: {fileID: 1560822766}
+  - component: {fileID: 1560822767}
   m_Layer: 5
   m_Name: Pointer
   m_TagString: Untagged
@@ -3087,9 +3088,31 @@ MonoBehaviour:
   overshoot: 1.7
   hideDuration: 0.08
   animator: {fileID: 0}
-  flashMaterial: {fileID: 0}
+  flashMaterial: {fileID: 2100000, guid: dd2013636cbaf23429ecb9ca971ee9e4, type: 2}
   flashDuration: 0.1
   highlightAmount: 0.05
+--- !u!95 &1560822767
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560822762}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 284e613f88f315a40915ed39e573b119, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1665345293
 GameObject:
   m_ObjectHideFlags: 0
@@ -3562,6 +3585,7 @@ GameObject:
   - component: {fileID: 1917555598}
   - component: {fileID: 1917555597}
   - component: {fileID: 1917555596}
+  - component: {fileID: 1917555600}
   m_Layer: 5
   m_Name: Pointer
   m_TagString: Untagged
@@ -3646,6 +3670,28 @@ RectTransform:
   m_AnchoredPosition: {x: 7.5, y: -7.5}
   m_SizeDelta: {x: 15, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &1917555600
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917555595}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 284e613f88f315a40915ed39e573b119, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1969844007
 GameObject:
   m_ObjectHideFlags: 0
@@ -3988,6 +4034,7 @@ GameObject:
   - component: {fileID: 2038114737}
   - component: {fileID: 2038114736}
   - component: {fileID: 2038114738}
+  - component: {fileID: 2038114739}
   m_Layer: 5
   m_Name: Pointer
   m_TagString: Untagged
@@ -4069,9 +4116,31 @@ MonoBehaviour:
   overshoot: 1.7
   hideDuration: 0.08
   animator: {fileID: 0}
-  flashMaterial: {fileID: 0}
+  flashMaterial: {fileID: 2100000, guid: dd2013636cbaf23429ecb9ca971ee9e4, type: 2}
   flashDuration: 0.1
   highlightAmount: 0.05
+--- !u!95 &2038114739
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038114734}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 284e613f88f315a40915ed39e573b119, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2056990037
 GameObject:
   m_ObjectHideFlags: 0
@@ -4084,6 +4153,7 @@ GameObject:
   - component: {fileID: 2056990040}
   - component: {fileID: 2056990039}
   - component: {fileID: 2056990038}
+  - component: {fileID: 2056990042}
   m_Layer: 5
   m_Name: Pointer
   m_TagString: Untagged
@@ -4168,6 +4238,28 @@ RectTransform:
   m_AnchoredPosition: {x: 7.5, y: -7.5}
   m_SizeDelta: {x: 15, y: 15}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &2056990042
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056990037}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 284e613f88f315a40915ed39e573b119, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2074257678
 GameObject:
   m_ObjectHideFlags: 0
