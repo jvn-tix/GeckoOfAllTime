@@ -120,6 +120,7 @@ public class Health : MonoBehaviour
 
         currentHealth -= damage;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        Debug.Log($"{name} kena {damage}, HP {currentHealth}/{maxHealth}, healthBar kosong: {healthBar == null}");
 
         if(animator != null && currentHealth > 0)
         {
