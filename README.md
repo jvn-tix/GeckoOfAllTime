@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/herawisp/herawisp/main/GIF/Final/GeckoOfAllTime_Polished.gif" width="100%" alt="Gecko Of All Time gameplay">
+</p>
+
 ## Developer & Contributions
 **Dicco** (Game Artist & Programmer) <br>
 **Jevon** (Programmer) <br>
